@@ -38,7 +38,7 @@
   async function discover() {
     var links = await loadLinks();
     try {
-      var res = await fetch('https://api.github.com/repos/MHMahdavi1391/center/contents/slider?ref=main', {
+      var res = await fetch('https://api.github.com/repos/MHMahdavi1391/frame/contents/slider?ref=main', {
         headers: { Accept: 'application/vnd.github+json' }
       });
       if (res.ok) {

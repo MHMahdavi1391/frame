@@ -178,6 +178,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 76px 28px 80px; }
   direction: rtl;
 }
 .hero-text { max-width: 520px; }
+html[dir=ltr] .hero { direction: ltr; }
 .hero-logo {
   width: min(190px, 54%);
   margin: 0 0 24px;

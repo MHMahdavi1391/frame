@@ -117,5 +117,63 @@
     const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');reveal.unobserve(e.target)}}),{threshold:.12});
     document.querySelectorAll('.section,.showcase').forEach(el=>reveal.observe(el));
   </script>
+  <audio id="frameBackgroundMusic" src="assets/back.mp3" autoplay loop preload="auto"></audio>
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="Mute background music" aria-pressed="false" title="Mute background music">
+    <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+    <span class="sr-only">Mute background music</span>
+  </button>
+  <script>
+    (() => {
+      const audio = document.getElementById('frameBackgroundMusic');
+      const toggle = document.getElementById('musicToggle');
+      if (!audio || !toggle) return;
+      audio.volume = 0.28;
+      let isMuted = false;
+      const renderMusicState = () => {
+        const icon = toggle.querySelector('i');
+        const label = isMuted ? 'Unmute background music' : 'Mute background music';
+        icon.className = isMuted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
+        toggle.setAttribute('aria-label', label);
+        toggle.setAttribute('title', label);
+        toggle.setAttribute('aria-pressed', String(isMuted));
+        toggle.querySelector('.sr-only').textContent = label;
+        toggle.classList.toggle('is-muted', isMuted);
+      };
+      toggle.addEventListener('click', async () => {
+        if (isMuted) {
+          isMuted = false;
+          audio.muted = false;
+          try { await audio.play(); }
+          catch (error) { isMuted = true; audio.muted = true; }
+        } else {
+          isMuted = true;
+          audio.muted = true;
+        }
+        renderMusicState();
+      });
+      audio.play().then(() => {
+        isMuted = false;
+        audio.muted = false;
+        renderMusicState();
+      }).catch(() => {
+        // Browsers may block audible autoplay until the visitor interacts.
+        isMuted = true;
+        audio.muted = true;
+        renderMusicState();
+        const enableOnFirstInteraction = async () => {
+          try {
+            audio.muted = false;
+            await audio.play();
+            isMuted = false;
+            renderMusicState();
+            document.removeEventListener('pointerdown', enableOnFirstInteraction);
+            document.removeEventListener('keydown', enableOnFirstInteraction);
+          } catch (error) {}
+        };
+        document.addEventListener('pointerdown', enableOnFirstInteraction, { once: true });
+        document.addEventListener('keydown', enableOnFirstInteraction, { once: true });
+      });
+    })();
+  </script>
   <script src="language-confirm.js"></script>
 </body></html>

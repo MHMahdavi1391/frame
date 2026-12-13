@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="eckEmKRcxO2-v0_uGxKgiAfYmNxzAT6_36wGXXYYWFs" />
-    <title>Frame Industries | فناوری دیجیتال شیراز</title>
-    <meta name="description" content="هاب رسمی Frame Industries در شیراز. فناوری دیجیتال، لیبل موسیقی YELO، کتابخانه VR برای Quest و اندروید، پرینت سه‌بعدی و نوآوری.">
+    <title>Frame Industries | Beyond the Frame</title>
+    <meta name="description" content="Frame Industries — independent digital technology, software, creative projects and innovation.">
     <meta name="keywords" content="Frame Industries, فریم اینداستریز, Beyond the Frame, YELO Music, کتابخانه VR, فناوری دیجیتال شیراز, محمد حسین مهدوی">
     <meta name="author" content="Mohammad Hosein Mahdavi">
     <meta name="robots" content="index, follow">
@@ -19,7 +19,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mhmahdavi1391.github.io/frame/">
     <meta property="og:image" content="https://mhmahdavi1391.github.io/frame/assets/logo-banner.png">
-    <meta property="og:locale" content="fa_IR">
+    <meta property="og:locale" content="en_US">
     <meta property="og:site_name" content="Frame Industries">
     
     <!-- Twitter -->
@@ -60,9 +60,11 @@
       ]
     }
     </script>
+<style>.language-control{position:fixed;top:18px;right:18px;z-index:30}.language-control select{font:inherit;font-size:12px;color:#fff;background:rgba(18,18,28,.82);border:1px solid rgba(101,45,166,.55);border-radius:999px;padding:8px 12px;backdrop-filter:blur(16px)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}html[dir=ltr] .language-control{right:18px;left:auto}html[dir=rtl] .language-control{right:18px}</style>
 </head>
 <body>
     <!-- Hamburger Button -->
+    <label class="language-control" aria-label="Select language"><span class="sr-only">Language</span><select id="languageSelect"><option value="auto">Auto</option><option value="fa">فارسی</option><option value="en">English</option><option value="fr">Français</option><option value="ru">Русский</option></select></label>
     <button class="hamburger" id="hamburger" aria-label="منو" aria-expanded="false">
         <span></span>
         <span></span>
@@ -113,7 +115,7 @@
             <div class="hero-text">
                 <img src="assets/logo-banner.png" alt="Frame Industries logo" class="hero-logo">
                 <h1>Frame Industries</h1>
-                <p class="tagline">Beyond the Frame. فراتر از چارچوب — نوآوری، دقت و استقلال در فناوری دیجیتال.</p>
+                <p class="tagline" data-i18n="tagline">Beyond the Frame. فراتر از چارچوب — نوآوری، دقت و استقلال در فناوری دیجیتال.</p>
             </div>
 
             <section class="ad-slider" id="adSlider" hidden aria-roledescription="carousel" aria-label="اسلایدر">
@@ -133,15 +135,15 @@
         </section>
 
         <section id="about" class="section">
-            <p class="eyebrow">شرکت</p>
-            <h2>درباره ما</h2>
-            <p>یک شرکت فناوری دیجیتال مدرن هستیم که در حوزه‌های نرم‌افزار، محصولات فناوری، الکترونیک، تجربیات دیجیتال و پروژه‌های خلاقانه فعالیت می‌کند.</p>
-            <p>هویت ما بر نوآوری، دقت و فراتر رفتن از چارچوب‌های متعارف استوار است. این هاب، پورتال رسمی مجموعه است.</p>
+            <p class="eyebrow" data-i18n="company">شرکت</p>
+            <h2 data-i18n="about">درباره ما</h2>
+            <p data-i18n="about1">یک شرکت فناوری دیجیتال مدرن هستیم که در حوزه‌های نرم‌افزار، محصولات فناوری، الکترونیک، تجربیات دیجیتال و پروژه‌های خلاقانه فعالیت می‌کند.</p>
+            <p data-i18n="about2">هویت ما بر نوآوری، دقت و فراتر رفتن از چارچوب‌های متعارف استوار است. این هاب، پورتال رسمی مجموعه است.</p>
         </section>
 
         <section id="ventures" class="section">
-            <p class="eyebrow">پروژه‌ها و شاخه‌ها</p>
-            <h2>آنچه می‌سازیم</h2>
+            <p class="eyebrow" data-i18n="ventures">پروژه‌ها و شاخه‌ها</p>
+            <h2 data-i18n="build">آنچه می‌سازیم</h2>
             <div class="venture-grid">
                 <a href="https://mhmahdavi1391.github.io/yelo/" class="v-card">
                     <i class="fa-solid fa-music"></i>
@@ -150,30 +152,30 @@
                 </a>
                 <a href="https://mhmahdavi1391.github.io/VR/" class="v-card">
                     <i class="fa-solid fa-vr-cardboard"></i>
-                    <h3>کتابخانه VR</h3>
-                    <p>ابزارها و کتابخانه واقعیت مجازی برای Quest و اندروید.</p>
+                    <h3 data-i18n="vr">کتابخانه VR</h3>
+                    <p data-i18n="vrdesc">ابزارها و کتابخانه واقعیت مجازی برای Quest و اندروید.</p>
                 </a>
                 <a href="https://t.me/frame_industries_3d" class="v-card" target="_blank" rel="noopener">
                     <i class="fa-solid fa-cube"></i>
-                    <h3>پرینت سه‌بعدی</h3>
-                    <p>محصولات و سفارش از کانال تلگرام.</p>
+                    <h3 data-i18n="print">پرینت سه‌بعدی</h3>
+                    <p data-i18n="printdesc">محصولات و سفارش از کانال تلگرام.</p>
                 </a>
                 <div class="v-card">
                     <i class="fa-solid fa-microchip"></i>
                     <h3>Frame Core</h3>
-                    <p>هسته فناوری دیجیتال، نرم‌افزار و تجربیات.</p>
+                    <p data-i18n="core">هسته فناوری دیجیتال، نرم‌افزار و تجربیات.</p>
                 </div>
             </div>
         </section>
 
         <section id="founder" class="section">
-            <p class="eyebrow">بنیان‌گذار</p>
+            <p class="eyebrow" data-i18n="founder">بنیان‌گذار</p>
             <h2>محمد حسین مهدوی</h2>
-            <p>بنیان‌گذار شرکت. از نوجوانی با برنامه‌نویسی، امنیت و مدیریت پروژه‌های دیجیتال کار کرده و امروز چند حوزه را زیر یک سقف جمع کرده است.</p>
+            <p data-i18n="founderdesc">بنیان‌گذار شرکت. از نوجوانی با برنامه‌نویسی، امنیت و مدیریت پروژه‌های دیجیتال کار کرده و امروز چند حوزه را زیر یک سقف جمع کرده است.</p>
         </section>
 
         <section id="contact" class="section contact">
-            <h2>ارتباط</h2>
+            <h2 data-i18n="contact">ارتباط</h2>
             <p>تلفن: <a href="tel:09362335266" dir="ltr">0936 233 5266</a></p>
             <div class="socials">
                 <a href="https://t.me/Frame_TM" target="_blank"><i class="fab fa-telegram"></i> @Frame_TM</a>
@@ -186,6 +188,7 @@
         <p>&copy; 2026 Frame Industries</p>
     </footer>
 
+    <script src="i18n.js"></script>
     <script src="slider.js"></script>
     <script>
         // Menu toggle

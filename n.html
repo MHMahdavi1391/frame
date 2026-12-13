@@ -84,6 +84,7 @@
 </head>
 <body>
   <div class="lang-toggle" id="langToggle">
+    <button type="button" data-lang="auto">AUTO</button>
     <button type="button" data-lang="fa" class="active">FA</button>
     <button type="button" data-lang="en">EN</button>
     <button type="button" data-lang="fr">FR</button>
@@ -152,7 +153,7 @@
   }
   function setError(id, on) { document.getElementById(id).classList.toggle('error', !!on); }
   function validPhone(raw) { var p = toEnDigits(raw).replace(/[^\d]/g, ''); if (!p) return true; return /^0?9\d{9}$/.test(p) || /^98\d{10}$/.test(p); }
-  document.querySelectorAll('#langToggle button').forEach(function (btn) { btn.addEventListener('click', function () { lang = btn.getAttribute('data-lang'); localStorage.setItem('frame-language', lang); applyI18n(); }); });
+  document.querySelectorAll('#langToggle button').forEach(function (btn) { btn.addEventListener('click', function () { var selected = btn.getAttribute('data-lang'); if (selected === 'auto') { localStorage.removeItem('frame-language'); lang = browserLang; } else { lang = selected; localStorage.setItem('frame-language', lang); } applyI18n(); }); });
   document.querySelectorAll('.star-btn').forEach(function (btn) { btn.addEventListener('click', function () { rate = Number(btn.getAttribute('data-value')); paintStars(); }); });
   document.getElementById('phone').addEventListener('blur', function () { this.value = toEnDigits(this.value).replace(/[^\d]/g, ''); });
   document.getElementById('againBtn').addEventListener('click', function () {

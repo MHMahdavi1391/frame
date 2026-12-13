@@ -127,8 +127,10 @@
       const audio = document.getElementById('frameBackgroundMusic');
       const toggle = document.getElementById('musicToggle');
       if (!audio || !toggle) return;
+
       audio.volume = 0.28;
       let isMuted = false;
+
       const renderMusicState = () => {
         const icon = toggle.querySelector('i');
         const label = isMuted ? 'Unmute background music' : 'Mute background music';
@@ -139,28 +141,43 @@
         toggle.querySelector('.sr-only').textContent = label;
         toggle.classList.toggle('is-muted', isMuted);
       };
+
+      const tryPlayback = () => {
+        if (isMuted) return;
+        audio.muted = false;
+        audio.play().catch(() => {
+          // Keep the intended unmuted state. Some browsers require a user gesture.
+          renderMusicState();
+        });
+      };
+
       toggle.addEventListener('click', async () => {
+        isMuted = !isMuted;
+        audio.muted = isMuted;
         if (isMuted) {
-          isMuted = false;
-          audio.muted = false;
-          try { await audio.play(); }
-          catch (error) { isMuted = true; audio.muted = true; }
+          audio.pause();
         } else {
-          isMuted = true;
-          audio.muted = true;
+          try {
+            await audio.play();
+          } catch (error) {
+            // The browser may still require another user gesture or the audio file.
+          }
         }
         renderMusicState();
       });
-      audio.play().then(() => {
-        isMuted = false;
-        audio.muted = false;
-        renderMusicState();
-      }).catch(() => {
-        // Browsers may block audible autoplay until the visitor presses Unmute.
-        isMuted = true;
-        audio.muted = true;
-        renderMusicState();
-      });
+
+      // Start unmuted as soon as the homepage loads.
+      renderMusicState();
+      tryPlayback();
+
+      // If audible autoplay is blocked, start playback on the visitor's first
+      // interaction anywhere outside the mute control.
+      document.addEventListener('pointerdown', event => {
+        if (!toggle.contains(event.target) && audio.paused && !isMuted) tryPlayback();
+      }, { once: true });
+      document.addEventListener('keydown', event => {
+        if (!toggle.contains(event.target) && audio.paused && !isMuted) tryPlayback();
+      }, { once: true });
     })();
   </script>
   <script src="language-confirm.js"></script>

@@ -8,7 +8,7 @@
   <title>نظرسنجی | FRAME</title>
   <meta name="description" content="نظرسنجی FRAME">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://lt-c.iddns.ir/n.html">
+  <link rel="canonical" href="https://mhmahdavi1391.github.io/frame/n.html">
   <link rel="icon" href="assets/logo-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,8 +84,11 @@
 </head>
 <body>
   <div class="lang-toggle" id="langToggle">
+    <button type="button" data-lang="auto">AUTO</button>
     <button type="button" data-lang="fa" class="active">FA</button>
     <button type="button" data-lang="en">EN</button>
+    <button type="button" data-lang="fr">FR</button>
+    <button type="button" data-lang="ru">RU</button>
   </div>
   <nav class="topnav">
     <div class="topnav-inner">
@@ -118,16 +121,22 @@
 <script>
 (function () {
   var I18N = {
-    fa: { back: 'بازگشت به هاب', kicker: 'نظرسنجی', title: 'نظرسنجی', lead: 'نظر شما به بهبود خدمات کمک می‌کند.', name: 'نام و نام خانوادگی', name_err: 'لطفاً نام را وارد کنید.', phone: 'شماره تماس (اختیاری)', phone_hint: 'با رقم انگلیسی، مثل 09362335266', phone_err: 'شماره معتبر نیست.', feedback: 'نظر و پیشنهاد', feedback_err: 'حداقل ۱۰ حرف بنویسید.', rating: 'از خدمات چقدر راضی بودید؟', rate_err: 'لطفاً امتیاز بدهید.', submit: 'ارسال نظرسنجی', sending: 'در حال ارسال...', cancel: 'انصراف', thanks: 'ثبت شد', thanks_text: 'از وقتی که گذاشتید سپاسگزاریم. نظر شما دریافت شد.', home: 'بازگشت به هاب', again: 'ارسال نظر دیگر', rates: { 1: 'ضعیف', 2: 'کمتر از انتظار', 3: 'متوسط', 4: 'خوب', 5: 'عالی' }, pick: 'یک تا پنج ستاره انتخاب کنید.' },
-    en: { back: 'Back to Hub', kicker: 'SURVEY', title: 'Survey', lead: 'Your feedback helps improve our services.', name: 'Full name', name_err: 'Please enter your name.', phone: 'Phone (optional)', phone_hint: 'English digits, e.g. 09362335266', phone_err: 'That number does not look valid.', feedback: 'Feedback', feedback_err: 'Please write at least 10 characters.', rating: 'How satisfied were you?', rate_err: 'Please choose a rating.', submit: 'Send survey', sending: 'Sending...', cancel: 'Cancel', thanks: 'Received', thanks_text: 'Thank you. Your survey was submitted.', home: 'Back to hub', again: 'Send another', rates: { 1: 'Poor', 2: 'Fair', 3: 'Okay', 4: 'Good', 5: 'Excellent' }, pick: 'Choose one to five stars.' }
+    fa: {back:'بازگشت به هاب',kicker:'نظرسنجی',title:'نظرسنجی',lead:'نظر شما به بهبود خدمات کمک می‌کند.',name:'نام و نام خانوادگی',name_err:'لطفاً نام را وارد کنید.',phone:'شماره تماس (اختیاری)',phone_hint:'با رقم انگلیسی، مثل 09362335266',phone_err:'شماره معتبر نیست.',feedback:'نظر و پیشنهاد',feedback_err:'حداقل ۱۰ حرف بنویسید.',rating:'از خدمات چقدر راضی بودید؟',rate_err:'لطفاً امتیاز بدهید.',submit:'ارسال نظرسنجی',sending:'در حال ارسال…',cancel:'انصراف',thanks:'ثبت شد',thanks_text:'از وقتی که گذاشتید سپاسگزاریم. نظر شما دریافت شد.',home:'بازگشت به هاب',again:'ارسال نظر دیگر',rates:{1:'ضعیف',2:'کمتر از انتظار',3:'متوسط',4:'خوب',5:'عالی'},pick:'یک تا پنج ستاره انتخاب کنید.'},
+    en: {back:'Back to Hub',kicker:'SURVEY',title:'Survey',lead:'Your feedback helps improve our services.',name:'Full name',name_err:'Please enter your name.',phone:'Phone (optional)',phone_hint:'English digits, e.g. 09362335266',phone_err:'That number does not look valid.',feedback:'Feedback',feedback_err:'Please write at least 10 characters.',rating:'How satisfied were you?',rate_err:'Please choose a rating.',submit:'Send survey',sending:'Sending…',cancel:'Cancel',thanks:'Received',thanks_text:'Thank you. Your feedback has been received.',home:'Back to Hub',again:'Send another',rates:{1:'Poor',2:'Below expectations',3:'Average',4:'Good',5:'Excellent'},pick:'Choose one to five stars.'},
+    fr: {back:'Retour au portail',kicker:'AVIS',title:'Votre avis',lead:'Vos commentaires nous aident à améliorer nos services.',name:'Nom complet',name_err:'Veuillez saisir votre nom.',phone:'Téléphone (facultatif)',phone_hint:'Chiffres internationaux, par ex. 09362335266',phone_err:'Ce numéro semble invalide.',feedback:'Commentaire',feedback_err:'Veuillez écrire au moins 10 caractères.',rating:'Êtes-vous satisfait de nos services ?',rate_err:'Veuillez choisir une note.',submit:'Envoyer',sending:'Envoi…',cancel:'Annuler',thanks:'Envoyé',thanks_text:'Merci. Votre avis a bien été reçu.',home:'Retour au portail',again:'Envoyer un autre avis',rates:{1:'Mauvais',2:'Insuffisant',3:'Moyen',4:'Bien',5:'Excellent'},pick:'Choisissez de une à cinq étoiles.'},
+    ru: {back:'На главную',kicker:'ОТЗЫВ',title:'Оставить отзыв',lead:'Ваш отзыв помогает нам улучшать сервисы.',name:'Полное имя',name_err:'Введите имя.',phone:'Телефон (необязательно)',phone_hint:'Используйте международный формат.',phone_err:'Похоже, номер указан неверно.',feedback:'Отзыв и предложение',feedback_err:'Напишите не менее 10 символов.',rating:'Насколько вы довольны сервисом?',rate_err:'Пожалуйста, поставьте оценку.',submit:'Отправить отзыв',sending:'Отправка…',cancel:'Отмена',thanks:'Отправлено',thanks_text:'Спасибо. Мы получили ваш отзыв.',home:'На главную',again:'Отправить ещё один отзыв',rates:{1:'Плохо',2:'Ниже ожиданий',3:'Средне',4:'Хорошо',5:'Отлично'},pick:'Выберите от одной до пяти звёзд.'}
   };
-  var lang = localStorage.getItem('ltc_lang') || 'fa';
+  var supported = ['fa','en','fr','ru'];
+  var browserLang = (navigator.languages || [navigator.language || 'en']).map(function(v){return String(v).toLowerCase().split('-')[0];}).find(function(v){return supported.indexOf(v)!==-1;}) || 'en';
+  var savedLang = localStorage.getItem('frame-language');
+  var lang = supported.indexOf(savedLang)!==-1 ? savedLang : browserLang;
   var rate = 0;
   function dict() { return I18N[lang] || I18N.fa; }
   function applyI18n() {
     var d = dict();
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+    document.documentElement.lang = lang;
     document.querySelectorAll('[data-i18n]').forEach(function (el) { var key = el.getAttribute('data-i18n'); if (d[key]) el.textContent = d[key]; });
     document.querySelectorAll('#langToggle button').forEach(function (btn) { btn.classList.toggle('active', btn.getAttribute('data-lang') === lang); });
     paintStars();
@@ -144,7 +153,7 @@
   }
   function setError(id, on) { document.getElementById(id).classList.toggle('error', !!on); }
   function validPhone(raw) { var p = toEnDigits(raw).replace(/[^\d]/g, ''); if (!p) return true; return /^0?9\d{9}$/.test(p) || /^98\d{10}$/.test(p); }
-  document.querySelectorAll('#langToggle button').forEach(function (btn) { btn.addEventListener('click', function () { lang = btn.getAttribute('data-lang'); localStorage.setItem('ltc_lang', lang); applyI18n(); }); });
+  document.querySelectorAll('#langToggle button').forEach(function (btn) { btn.addEventListener('click', function () { var selected = btn.getAttribute('data-lang'); if (selected === 'auto') { localStorage.removeItem('frame-language'); lang = browserLang; } else { lang = selected; localStorage.setItem('frame-language', lang); } applyI18n(); }); });
   document.querySelectorAll('.star-btn').forEach(function (btn) { btn.addEventListener('click', function () { rate = Number(btn.getAttribute('data-value')); paintStars(); }); });
   document.getElementById('phone').addEventListener('blur', function () { this.value = toEnDigits(this.value).replace(/[^\d]/g, ''); });
   document.getElementById('againBtn').addEventListener('click', function () {

@@ -156,22 +156,10 @@
         audio.muted = false;
         renderMusicState();
       }).catch(() => {
-        // Browsers may block audible autoplay until the visitor interacts.
+        // Browsers may block audible autoplay until the visitor presses Unmute.
         isMuted = true;
         audio.muted = true;
         renderMusicState();
-        const enableOnFirstInteraction = async () => {
-          try {
-            audio.muted = false;
-            await audio.play();
-            isMuted = false;
-            renderMusicState();
-            document.removeEventListener('pointerdown', enableOnFirstInteraction);
-            document.removeEventListener('keydown', enableOnFirstInteraction);
-          } catch (error) {}
-        };
-        document.addEventListener('pointerdown', enableOnFirstInteraction, { once: true });
-        document.addEventListener('keydown', enableOnFirstInteraction, { once: true });
       });
     })();
   </script>

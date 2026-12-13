@@ -19,14 +19,14 @@
     document.title = lang === 'fa' ? 'Frame Industries | فناوری دیجیتال' : 'Frame Industries | Beyond the Frame';
     const description = document.querySelector('meta[name="description"]');
     if (description) description.content = lang === 'fa' ? 'پورتال رسمی Frame Industries؛ فناوری دیجیتال، نرم‌افزار و پروژه‌های خلاقانه.' : lang === 'fr' ? 'Portail officiel de Frame Industries : technologies numériques, logiciels et projets créatifs.' : lang === 'ru' ? 'Официальный портал Frame Industries: цифровые технологии, программное обеспечение и творческие проекты.' : 'Official Frame Industries portal for digital technology, software and creative projects.';
-    if (select) select.value = manual ? lang : 'auto';
+    if (select) select.value = manual && manual !== 'auto' ? lang : 'auto';
   }
   const initial = manual && supported.includes(manual) ? manual : detected;
   apply(initial);
   if (select) select.addEventListener('change', () => {
-    manual = select.value === 'auto' ? '' : select.value;
-    if (manual) localStorage.setItem('frame-language', manual); else localStorage.removeItem('frame-language');
-    apply(manual || detected);
-    if (select) select.value = manual || 'auto';
+    manual = select.value === 'auto' ? 'auto' : select.value;
+    localStorage.setItem('frame-language', manual);
+    apply(manual === 'auto' ? detected : manual);
+    if (select) select.value = manual;
   });
 })();
